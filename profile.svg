@@ -15,11 +15,7 @@
   
   <rect width="880" height="440" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.5" />
 
-  
-  <text x="24" y="34" class="ascii">
-    <tspan x="24" dy="0">MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM</tspan>
-    <tspan x="24" dy="13">MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM</tspan>
-    MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+
 MMMMMMMMMMMMMMMMMMMMMMMMMMWXKOkxdxxOXWMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
 MMMMMMMMMMMMMMMMMMMMMMWOo:'...........:oxxXWMMMMMMMMMMMMMMMMMMMMMMMMMM
 MMMMMMMMMMMMMMMMMMMMXl'.....   .... ...  .,xXMMMMMMMMMMMMMMMMMMMMMMMMM
@@ -58,7 +54,7 @@ Odl::;,,,,,,,,...'''''KWWWWXl.  ..  .okKNWWNN0.....'...'',''''''''''''
 .....''''''','.'''..'.KWWWWNN.  .....0NNNWWWd'....'...''.....  ...  ..
 .....'',,''','.'''....0NNNNNK........0NNNWWW:....''.........   ...  . 
 . ....''''''''....'...kNWWNXX........0WNXNXX'....''........    ..   . 
-  </text>
+
 
   
   <text x="360" y="36">
