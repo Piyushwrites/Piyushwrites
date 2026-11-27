@@ -9,11 +9,35 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate GitHub Stats Card
-        uses: jstrieb/github-stats@master
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Checkout github-stats generator
+        uses: actions/checkout@v4
+        with:
+          repository: jstrieb/github-stats
+          path: stats-generator
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r stats-generator/requirements.txt
+
+      - name: Generate stats SVG
         env:
-          GITHUB_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          GITHUB_ACTOR: Piyushwrites
           EXCLUDED_LANGS: HTML,CSS
+        run: python stats-generator/generate_images.py
+
+      - name: Move generated files and clean up
+        run: |
+          rm -rf generated
+          mv stats-generator/generated ./generated
+          rm -rf stats-generator
 
       - name: Commit generated SVG
         run: |
