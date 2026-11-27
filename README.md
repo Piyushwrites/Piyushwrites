@@ -1,1 +1,1 @@
-![Piyush Sahoo Terminal Profile](profile.svg)
+![Piyush Sahoo Terminal Profile](neofetch.svg)
