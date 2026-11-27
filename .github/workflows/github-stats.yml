@@ -47,15 +47,15 @@ jobs:
           stars = sum(r.get("stargazers_count", 0) for r in repos)
           forks = sum(r.get("forks_count", 0) for r in repos)
 
-          svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195">
-            <rect width="495" height="195" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+          svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="980" height="175" viewBox="0 0 980 175">
+            <rect width="980" height="175" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
             <text x="24" y="38" fill="#58a6ff" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="bold">{user}'s GitHub Stats</text>
             <text x="24" y="76" fill="#c9d1d9" font-family="Consolas, 'Courier New', monospace" font-size="14">Public Repositories: <tspan fill="#e39a3b" font-weight="bold">{public_repos}</tspan></text>
             <text x="24" y="106" fill="#c9d1d9" font-family="Consolas, 'Courier New', monospace" font-size="14">Total Stars Earned:    <tspan fill="#e39a3b" font-weight="bold">{stars}</tspan></text>
             <text x="24" y="136" fill="#c9d1d9" font-family="Consolas, 'Courier New', monospace" font-size="14">Total Forks:           <tspan fill="#e39a3b" font-weight="bold">{forks}</tspan></text>
-            <circle cx="405" cy="102" r="38" fill="none" stroke="#58a6ff" stroke-width="6"/>
-            <text x="405" y="109" text-anchor="middle" fill="#58a6ff" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="bold">OK</text>
-          </svg>
+            <circle cx="885" cy="92" r="38" fill="none" stroke="#58a6ff" stroke-width="6"/>
+            <text x="885" y="99" text-anchor="middle" fill="#58a6ff" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="bold">OK</text>
+          </svg>"""
           """
 
           with open("generated/overview.svg", "w", encoding="utf-8") as f:
