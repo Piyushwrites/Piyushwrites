@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440">
+  <style>
+    text {
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+      font-size: 13.5px;
+      white-space: pre;
+    }
+    .ascii { fill: #c9d1d9; font-size: 11px; }
+    .header { fill: #c9d1d9; font-weight: bold; }
+    .dots { fill: #484f58; }
+    .key { fill: #e39a3b; }
+    .val { fill: #58a6ff; }
+  </style>
+
+  
+  <rect width="880" height="440" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.5" />
+
+  
+  <text x="24" y="34" class="ascii">
+    <tspan x="24" dy="0">MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM</tspan>
+    <tspan x="24" dy="13">MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM</tspan>
+  </text>
+
+  
+  <text x="360" y="36">
+    <tspan x="360" dy="0" class="header">piyush@Piyushwrites <tspan class="dots">--------------------------------------</tspan></tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">OS:</tspan> ........................... <tspan class="val">Windows 11, Android 14, Mac OS</tspan></tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">Uptime:</tspan> ............................. <tspan class="val">21 years 2 months 20 days</tspan></tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">Location:</tspan> ................................... <tspan class="val">Bhubaneswar, India</tspan></tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">Host:</tspan> ............................ <tspan class="val">Independent Builder &amp; Trader</tspan></tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">Focus:</tspan> ....................... <tspan class="val">Web Apps, AI &amp; ML, Quant &amp; Automation</tspan></tspan>
+    <tspan x="360" dy="16" class="dots">.</tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">Languages.Code:</tspan> .............. <tspan class="val">JavaScript, Python, SQL, HTML5, CSS3</tspan></tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">Frameworks.Tools:</tspan> ....... <tspan class="val">React, Next.js, Tailwind, Supabase, Git</tspan></tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">Languages.Real:</tspan> ............................... <tspan class="val">English, Hindi, Odia</tspan></tspan>
+    <tspan x="360" dy="16" class="dots">.</tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">Projects.Live:</tspan> ......... <tspan class="val">Trade Calendar, Trade-OS, NomadIndia, VoxDeck</tspan></tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">Hobbies:</tspan> ................. <tspan class="val">Options Trading, Gym, Cricket, Thriller Writing</tspan></tspan>
+    <tspan x="360" dy="16" class="dots">.</tspan>
+    <tspan x="360" dy="20" class="dots">- <tspan class="header">Contact</tspan> --------------------------------------------------</tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">Email.Personal:</tspan> .......................... <tspan class="val">piyushsahoo088@gmail.com</tspan></tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">Email.Work:</tspan> .............................. <tspan class="val">piyush.sahoo.dev@gmail.com</tspan></tspan>
+    <tspan x="360" dy="20" class="dots">. <tspan class="key">GitHub:</tspan> ..................................... <tspan class="val">github.com/Piyushwrites</tspan></tspan>
+  </text>
+</svg>
