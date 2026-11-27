@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470">
   <style>
     text {
       font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
       font-size: 13.5px;
       white-space: pre;
     }
-    .ascii { fill: #c9d1d9; font-size: 9.2px; }
+    .ascii { fill: #c9d1d9; font-size: 10px; }
     .header { fill: #c9d1d9; font-weight: bold; }
     .dots { fill: #484f58; }
     .key { fill: #e39a3b; }
@@ -56,7 +56,7 @@
     <tspan x="24" dy="10.5">. ....''''''''....'...kNWWNXX........0WNXNXX'....''........    ..   .</tspan>
   </text>
 
-  <text x="510" y="36">
+  <text x="445" y="36">
     <tspan x="510" dy="0" class="header">piyush@Piyushwrites <tspan class="dots">----------------------------------------------</tspan></tspan>
     <tspan x="510" dy="20" class="dots">. <tspan class="key">OS:</tspan> ........................... <tspan class="val">Windows 11, Android 14, Mac OS</tspan></tspan>
     <tspan x="510" dy="20" class="dots">. <tspan class="key">Uptime:</tspan> ............................. <tspan class="val">21 years 2 months 20 days</tspan></tspan>
