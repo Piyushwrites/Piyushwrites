@@ -5,44 +5,67 @@ on:
     - cron: "0 0 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout profile repository
+      - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Checkout github-stats generator
-        uses: actions/checkout@v4
-        with:
-          repository: jstrieb/github-stats
-          path: stats-generator
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: pip install -r stats-generator/requirements.txt
-
       - name: Generate stats SVG
         env:
-          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
-          GITHUB_ACTOR: Piyushwrites
-          EXCLUDED_LANGS: HTML,CSS
-        run: python stats-generator/generate_images.py
-
-      - name: Move generated files and clean up
+          GH_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          GH_USER: Piyushwrites
         run: |
-          rm -rf generated
-          mv stats-generator/generated ./generated
-          rm -rf stats-generator
+          mkdir -p generated
+          python - <<'EOF'
+          import json, os, urllib.request
+
+          user = os.environ["GH_USER"]
+          token = os.environ["GH_TOKEN"]
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "User-Agent": "github-stats-generator",
+          }
+
+          req = urllib.request.Request(
+              f"https://api.github.com/users/{user}/repos?per_page=100&type=owner",
+              headers=headers,
+          )
+          with urllib.request.urlopen(req) as resp:
+              repos = json.loads(resp.read().decode())
+
+          public_repos = len([r for r in repos if not r.get("private")])
+          stars = sum(r.get("stargazers_count", 0) for r in repos)
+          forks = sum(r.get("forks_count", 0) for r in repos)
+
+          svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195">
+            <rect width="495" height="195" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+            <text x="24" y="38" fill="#58a6ff" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="bold">{user}'s GitHub Stats</text>
+            <text x="24" y="76" fill="#c9d1d9" font-family="Consolas, 'Courier New', monospace" font-size="14">Public Repositories: <tspan fill="#e39a3b" font-weight="bold">{public_repos}</tspan></text>
+            <text x="24" y="106" fill="#c9d1d9" font-family="Consolas, 'Courier New', monospace" font-size="14">Total Stars Earned:    <tspan fill="#e39a3b" font-weight="bold">{stars}</tspan></text>
+            <text x="24" y="136" fill="#c9d1d9" font-family="Consolas, 'Courier New', monospace" font-size="14">Total Forks:           <tspan fill="#e39a3b" font-weight="bold">{forks}</tspan></text>
+            <circle cx="405" cy="102" r="38" fill="none" stroke="#58a6ff" stroke-width="6"/>
+            <text x="405" y="109" text-anchor="middle" fill="#58a6ff" font-family="Consolas, 'Courier New', monospace" font-size="22" font-weight="bold">OK</text>
+          </svg>
+          """
+
+          with open("generated/overview.svg", "w", encoding="utf-8") as f:
+              f.write(svg.strip())
+          EOF
 
       - name: Commit generated SVG
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add generated/
+          git add generated/overview.svg
           git diff --quiet && git diff --staged --quiet || git commit -m "Update GitHub stats SVG"
           git push
